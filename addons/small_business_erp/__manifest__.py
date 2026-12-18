@@ -1,0 +1,21 @@
+{
+    "name": "Small Business ERP",
+    "version": "20.0.1.0.0",
+    "category": "Sales/Small Business",
+    "summary": "Manage customers, products, and sales orders",
+    "description": "A learning-focused ERP addon for customer, product, and sales order management.",
+    "author": "Your Name",
+    "license": "LGPL-3",
+    "depends": ["mail"],
+    "data": [
+        "security/ir.access.csv",
+        "data/sequence.xml",
+        "views/customer_views.xml",
+        "views/product_views.xml",
+        "views/sale_order_views.xml",
+        "views/menu_views.xml",
+    ],
+    "demo": ["demo/demo_data.xml"],
+    "application": True,
+    "installable": True,
+}

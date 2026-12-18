@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_small_business_customer_user,small.business.customer user,model_small_business_customer,base.group_user,1,1,1,1
+access_small_business_product_user,small.business.product user,model_small_business_product,base.group_user,1,1,1,1
+access_small_business_sale_order_user,small.business.sale.order user,model_small_business_sale_order,base.group_user,1,1,1,1
+access_small_business_sale_order_line_user,small.business.sale.order.line user,model_small_business_sale_order_line,base.group_user,1,1,1,1

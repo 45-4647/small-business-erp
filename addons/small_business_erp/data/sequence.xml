@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_small_business_sale_order" model="ir.sequence">
+        <field name="name">Small Business Sales Order</field>
+        <field name="code">small.business.sale.order</field>
+        <field name="prefix">SBO/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

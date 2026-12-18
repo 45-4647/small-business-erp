@@ -1,0 +1,5 @@
+<odoo noupdate="1">
+    <record id="demo_customer_1" model="small.business.customer"><field name="name">Abebe Trading</field><field name="email">info@abebetrading.example</field><field name="phone">0911000000</field><field name="address">Addis Ababa, Ethiopia</field></record>
+    <record id="demo_product_1" model="small.business.product"><field name="name">Laptop</field><field name="sku">LAP-001</field><field name="sale_price">45000</field><field name="cost_price">39000</field><field name="quantity_on_hand">10</field></record>
+    <record id="demo_product_2" model="small.business.product"><field name="name">Wireless Mouse</field><field name="sku">MOU-001</field><field name="sale_price">850</field><field name="cost_price">500</field><field name="quantity_on_hand">30</field></record>
+</odoo>

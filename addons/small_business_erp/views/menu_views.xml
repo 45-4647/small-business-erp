@@ -1,0 +1,8 @@
+<odoo>
+    <menuitem id="menu_small_business_root" name="Small Business ERP" sequence="10"/>
+    <menuitem id="menu_small_business_sales" name="Sales" parent="menu_small_business_root" sequence="10"/>
+    <menuitem id="menu_small_business_orders" name="Sales Orders" parent="menu_small_business_sales" action="action_small_business_sale_orders" sequence="10"/>
+    <menuitem id="menu_small_business_customers" name="Customers" parent="menu_small_business_sales" action="action_small_business_customers" sequence="20"/>
+    <menuitem id="menu_small_business_inventory" name="Inventory" parent="menu_small_business_root" sequence="20"/>
+    <menuitem id="menu_small_business_products" name="Products" parent="menu_small_business_inventory" action="action_small_business_products" sequence="10"/>
+</odoo>
