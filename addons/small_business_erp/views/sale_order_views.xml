@@ -1,20 +1,118 @@
 <odoo>
+
     <record id="view_small_business_sale_order_list" model="ir.ui.view">
-        <field name="name">small.business.sale.order.list</field><field name="model">small.business.sale.order</field>
-        <field name="arch" type="xml"><list string="Sales Orders"><field name="name"/><field name="customer_id"/><field name="date_order"/><field name="amount_total"/><field name="state"/></list></field>
-    </record>
-    <record id="view_small_business_sale_order_form" model="ir.ui.view">
-        <field name="name">small.business.sale.order.form</field><field name="model">small.business.sale.order</field>
+        <field name="name">small.business.sale.order.list</field>
+        <field name="model">small.business.sale.order</field>
         <field name="arch" type="xml">
-            <form string="Sales Order"><header>
-                <button name="action_confirm" type="object" string="Confirm" class="oe_highlight" invisible="state != 'draft'"/>
-                <button name="action_done" type="object" string="Mark Completed" class="oe_highlight" invisible="state != 'confirmed'"/>
-                <button name="action_cancel" type="object" string="Cancel" invisible="state in ('cancel', 'done')"/>
-                <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state != 'cancel'"/>
-                <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
-            </header><sheet><div class="oe_title"><h1><field name="name"/></h1></div><group><group><field name="customer_id"/><field name="date_order"/></group><group><field name="tax_rate"/></group></group>
-            <notebook><page string="Order Lines"><field name="order_line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="product_id"/><field name="description" optional="hide"/><field name="quantity"/><field name="unit_price"/><field name="subtotal" readonly="1"/></list></field><group class="oe_subtotal_footer oe_right"><field name="amount_untaxed"/><field name="tax_amount"/><field name="amount_total" class="oe_subtotal_footer_separator"/></group></page><page string="Notes"><field name="notes"/></page></notebook></sheet><chatter/></form>
+            <list string="Sales Orders"
+                  decoration-info="state == 'draft'"
+                  decoration-success="state == 'done'"
+                  decoration-warning="state == 'confirmed'"
+                  decoration-danger="state == 'cancel'">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="date_order"/>
+                <field name="amount_untaxed"/>
+                <field name="tax_amount"/>
+                <field name="amount_total"/>
+                <field name="state"/>
+            </list>
         </field>
     </record>
-    <record id="action_small_business_sale_orders" model="ir.actions.act_window"><field name="name">Sales Orders</field><field name="res_model">small.business.sale.order</field><field name="view_mode">list,form</field></record>
+
+    <record id="view_small_business_sale_order_kanban" model="ir.ui.view">
+        <field name="name">small.business.sale.order.kanban</field>
+        <field name="model">small.business.sale.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="amount_total"/>
+                <field name="state"/>
+                <field name="date_order"/>
+                <templates>
+                    <t t-name="card">
+                        <div>
+                            <strong><field name="name"/></strong>
+                        </div>
+                        <div>
+                            Customer: <field name="customer_id"/>
+                        </div>
+                        <div>
+                            Total: <field name="amount_total"/>
+                        </div>
+                        <div>
+                            Date: <field name="date_order" widget="date"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_small_business_sale_order_form" model="ir.ui.view">
+        <field name="name">small.business.sale.order.form</field>
+        <field name="model">small.business.sale.order</field>
+        <field name="arch" type="xml">
+            <form string="Sales Order">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Mark Completed"
+                            class="oe_highlight" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancel', 'done')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Order Info">
+                            <field name="customer_id"/>
+                            <field name="date_order"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="tax_rate"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="order_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description" optional="hide"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_untaxed" string="Subtotal"/>
+                                <field name="tax_amount" string="Tax"/>
+                                <field name="amount_total"
+                                       class="oe_subtotal_footer_separator"
+                                       string="Total"/>
+                            </group>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_small_business_sale_orders" model="ir.actions.act_window">
+        <field name="name">Sales Orders</field>
+        <field name="res_model">small.business.sale.order</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
 </odoo>

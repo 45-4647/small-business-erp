@@ -1,5 +1,6 @@
 id,name,model_id,group_id/id,operation,domain
 access_small_business_customer_user,small.business.customer user,small.business.customer,base.group_user,crud,
 access_small_business_product_user,small.business.product user,small.business.product,base.group_user,crud,
+access_small_business_product_category_user,small.business.product.category user,small.business.product.category,base.group_user,crud,
 access_small_business_sale_order_user,small.business.sale.order user,small.business.sale.order,base.group_user,crud,
 access_small_business_sale_order_line_user,small.business.sale.order.line user,small.business.sale.order.line,base.group_user,crud,

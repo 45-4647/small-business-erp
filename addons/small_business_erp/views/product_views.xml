@@ -1,11 +1,111 @@
 <odoo>
+
+    <record id="view_small_business_product_category_list" model="ir.ui.view">
+        <field name="name">small.business.product.category.list</field>
+        <field name="model">small.business.product.category</field>
+        <field name="arch" type="xml">
+            <list string="Product Categories">
+                <field name="name"/>
+                <field name="product_count"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_small_business_product_category_form" model="ir.ui.view">
+        <field name="name">small.business.product.category.form</field>
+        <field name="model">small.business.product.category</field>
+        <field name="arch" type="xml">
+            <form string="Product Category">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Category Name"/></h1>
+                    </div>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Products">
+                            <field name="product_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="sku"/>
+                                    <field name="sale_price"/>
+                                    <field name="quantity_on_hand"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_small_business_product_categories" model="ir.actions.act_window">
+        <field name="name">Product Categories</field>
+        <field name="res_model">small.business.product.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
     <record id="view_small_business_product_list" model="ir.ui.view">
-        <field name="name">small.business.product.list</field><field name="model">small.business.product</field>
-        <field name="arch" type="xml"><list string="Products"><field name="name"/><field name="sku"/><field name="sale_price"/><field name="cost_price"/><field name="quantity_on_hand"/><field name="active"/></list></field>
+        <field name="name">small.business.product.list</field>
+        <field name="model">small.business.product</field>
+        <field name="arch" type="xml">
+            <list string="Products" decoration-danger="low_stock == True">
+                <field name="name"/>
+                <field name="sku"/>
+                <field name="category_id"/>
+                <field name="sale_price"/>
+                <field name="cost_price"/>
+                <field name="profit_margin"/>
+                <field name="quantity_on_hand"/>
+                <field name="reorder_level"/>
+                <field name="low_stock" optional="show"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
     </record>
+
     <record id="view_small_business_product_form" model="ir.ui.view">
-        <field name="name">small.business.product.form</field><field name="model">small.business.product</field>
-        <field name="arch" type="xml"><form string="Product"><sheet><div class="oe_title"><h1><field name="name"/></h1></div><group><group><field name="sku"/><field name="description"/></group><group><field name="sale_price"/><field name="cost_price"/><field name="quantity_on_hand"/><field name="active"/></group></group></sheet></form></field>
+        <field name="name">small.business.product.form</field>
+        <field name="model">small.business.product</field>
+        <field name="arch" type="xml">
+            <form string="Product">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Product Name"/></h1>
+                    </div>
+                    <group>
+                        <group string="General Info">
+                            <field name="sku"/>
+                            <field name="category_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="sale_price"/>
+                            <field name="cost_price"/>
+                            <field name="profit_margin" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Stock">
+                            <field name="quantity_on_hand"/>
+                            <field name="reorder_level"/>
+                            <field name="low_stock" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
     </record>
-    <record id="action_small_business_products" model="ir.actions.act_window"><field name="name">Products</field><field name="res_model">small.business.product</field><field name="view_mode">list,form</field></record>
+
+    <record id="action_small_business_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">small.business.product</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
 </odoo>
